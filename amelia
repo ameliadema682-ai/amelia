@@ -1,0 +1,1326 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Die Schweiz – Alpine Eleganz</title>
+
+<style>
+:root {
+    --cream:#f4efe4;
+    --beige:#e5d8c3;
+    --sage:#a8b89f;
+    --green:#526b58;
+    --dark:#30483b;
+    --text:#29372f;
+    --white:#fffdf8;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+    font-family:Georgia,serif;
+    background:var(--cream);
+    color:var(--text);
+    line-height:1.7;
+}
+
+.progress {
+    position:fixed;
+    top:0;
+    left:0;
+    height:4px;
+    width:0;
+    background:var(--sage);
+    z-index:1000;
+}
+
+nav {
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:var(--dark);
+    padding:15px;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:22px;
+}
+
+nav a {
+    color:var(--cream);
+    text-decoration:none;
+    font-size:14px;
+}
+
+nav a:hover { color:var(--sage); }
+
+header {
+    min-height:85vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:50px 20px;
+    background:
+    linear-gradient(#f4efe4aa,#e5d8c3cc),
+    url("https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=2000&q=85")
+    center/cover;
+}
+
+.hero { max-width:850px; }
+
+.eyebrow {
+    text-transform:uppercase;
+    letter-spacing:5px;
+    color:var(--green);
+    margin-bottom:20px;
+}
+
+h1 {
+    font-size:clamp(65px,12vw,140px);
+    line-height:1;
+    color:var(--dark);
+    margin-bottom:25px;
+}
+
+header p { font-size:20px; }
+
+main {
+    width:min(1150px,92%);
+    margin:auto;
+    padding-bottom:100px;
+}
+
+section { margin-top:110px; }
+
+.heading {
+    text-align:center;
+    max-width:750px;
+    margin:0 auto 45px;
+}
+
+.heading span {
+    color:var(--green);
+    text-transform:uppercase;
+    letter-spacing:4px;
+    font-size:13px;
+}
+
+h2 {
+    color:var(--dark);
+    font-size:clamp(32px,5vw,52px);
+    margin:10px 0;
+}
+
+.heading p { color:#68766a; }
+
+.intro {
+    text-align:center;
+    max-width:900px;
+    margin:auto;
+    font-size:18px;
+    color:#59685d;
+}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+    margin-top:45px;
+}
+
+.stat {
+    background:var(--dark);
+    color:var(--cream);
+    text-align:center;
+    padding:25px;
+    border-radius:20px;
+}
+
+.stat strong {
+    display:block;
+    font-size:30px;
+    color:var(--beige);
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.card {
+    background:var(--white);
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 12px 30px #30483b18;
+    transition:.3s;
+    cursor:pointer;
+    border:1px solid #e6dfd2;
+}
+
+.card:hover {
+    transform:translateY(-8px);
+    box-shadow:0 18px 35px #30483b30;
+}
+
+.card img {
+    width:100%;
+    height:230px;
+    object-fit:cover;
+    display:block;
+}
+
+.card-content { padding:25px; }
+
+.card h3 {
+    color:var(--dark);
+    font-size:23px;
+    margin-bottom:10px;
+}
+
+.card p { color:#68766a; }
+
+.read-more {
+    display:inline-block;
+    margin-top:18px;
+    color:var(--green);
+    font-weight:bold;
+    border-bottom:1px solid var(--green);
+}
+
+.feature {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:40px;
+    background:var(--white);
+    padding:35px;
+    border-radius:25px;
+    margin-top:35px;
+}
+
+.feature img {
+    width:100%;
+    height:350px;
+    object-fit:cover;
+    border-radius:18px;
+}
+
+.feature h3 {
+    font-size:30px;
+    color:var(--dark);
+    margin-bottom:15px;
+}
+
+.feature p {
+    margin-bottom:15px;
+    color:#68766a;
+}
+
+.timeline {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.timeline-item {
+    background:var(--white);
+    padding:25px;
+    border-left:4px solid var(--green);
+    border-radius:0 15px 15px 0;
+}
+
+.timeline-item strong {
+    color:var(--green);
+    font-size:25px;
+}
+
+.timeline-item p {
+    color:#68766a;
+    margin-top:10px;
+}
+
+.facts {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.fact {
+    background:var(--white);
+    padding:25px;
+    border-radius:18px;
+}
+
+/* DETAIL-FENSTER */
+
+.modal {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:2000;
+    background:#15251dcc;
+    padding:25px;
+    overflow-y:auto;
+    align-items:center;
+    justify-content:center;
+}
+
+.modal.active { display:flex; }
+
+.modal-content {
+    position:relative;
+    background:var(--cream);
+    width:min(850px,100%);
+    max-height:90vh;
+    overflow-y:auto;
+    border-radius:25px;
+    padding:40px;
+    animation:openModal .3s ease;
+}
+
+@keyframes openModal {
+    from { opacity:0; transform:translateY(25px); }
+    to { opacity:1; transform:translateY(0); }
+}
+
+.modal-content h2 {
+    font-size:38px;
+    margin:10px 0 20px;
+}
+
+.modal-content h3 {
+    color:var(--dark);
+    font-size:23px;
+    margin:25px 0 8px;
+}
+
+.modal-content p {
+    color:#59685d;
+    margin-bottom:14px;
+}
+
+.modal-content ul {
+    padding-left:25px;
+    color:#59685d;
+    margin-bottom:15px;
+}
+
+.modal-image {
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    border-radius:17px;
+    margin-bottom:20px;
+}
+
+.close {
+    position:sticky;
+    float:right;
+    top:0;
+    background:var(--dark);
+    color:white;
+    border:none;
+    border-radius:50%;
+    width:42px;
+    height:42px;
+    font-size:23px;
+    cursor:pointer;
+    margin-top:-10px;
+}
+
+.modal-label {
+    color:var(--green);
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-size:12px;
+}
+
+.quiz {
+    background:var(--dark);
+    color:var(--cream);
+    padding:40px;
+    border-radius:25px;
+}
+
+.quiz h2 {
+    color:var(--beige);
+    text-align:center;
+}
+
+.question {
+    padding:20px 0;
+    border-bottom:1px solid #ffffff30;
+}
+
+.question p {
+    font-size:18px;
+    margin-bottom:10px;
+}
+
+.question label {
+    display:block;
+    margin:8px 0;
+    cursor:pointer;
+}
+
+button {
+    background:var(--beige);
+    color:var(--dark);
+    border:none;
+    padding:14px 25px;
+    border-radius:30px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+button:hover { background:var(--sage); }
+
+#result {
+    margin-top:20px;
+    color:var(--beige);
+}
+
+footer {
+    background:var(--dark);
+    color:var(--cream);
+    text-align:center;
+    padding:55px 20px;
+}
+
+footer h2 { color:var(--beige); }
+
+.backtop {
+    display:inline-block;
+    margin-top:20px;
+    color:var(--beige);
+    text-decoration:none;
+    border:1px solid var(--beige);
+    padding:10px 20px;
+    border-radius:30px;
+}
+
+.reveal {
+    opacity:0;
+    transform:translateY(30px);
+    transition:.8s;
+}
+
+.reveal.visible {
+    opacity:1;
+    transform:translateY(0);
+}
+
+@media(max-width:850px) {
+    .grid { grid-template-columns:repeat(2,1fr); }
+    .stats,.timeline { grid-template-columns:repeat(2,1fr); }
+    .feature { grid-template-columns:1fr; }
+}
+
+@media(max-width:560px) {
+    .grid,.facts,.timeline { grid-template-columns:1fr; }
+    .stats { grid-template-columns:repeat(2,1fr); }
+    nav { gap:12px; }
+    .modal-content { padding:22px; }
+    .modal-content h2 { font-size:30px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header id="top">
+    <div class="hero">
+        <div class="eyebrow">Alpine Eleganz · Europa</div>
+        <h1>Schweiz</h1>
+        <p>Ein Land zwischen schneebedeckten Gipfeln, tiefblauen Seen, historischen Städten und einer einzigartigen Kultur.</p>
+        <p style="margin-top:35px">Scrolle nach unten ↓</p>
+    </div>
+</header>
+
+<nav>
+    <a href="#ueberblick">Überblick</a>
+    <a href="#geografie">Geografie</a>
+    <a href="#natur">Natur</a>
+    <a href="#geschichte">Geschichte</a>
+    <a href="#politik">Politik</a>
+    <a href="#wirtschaft">Wirtschaft</a>
+    <a href="#kultur">Kultur</a>
+    <a href="#essen">Essen</a>
+    <a href="#tourismus">Tourismus</a>
+    <a href="#quiz">Quiz</a>
+</nav>
+
+<main>
+
+<section id="ueberblick" class="reveal">
+    <div class="heading">
+        <span>Willkommen</span>
+        <h2>Ein kleines Land mit großer Vielfalt</h2>
+        <p>Die Schweiz liegt im Herzen Europas und ist bekannt für ihre beeindruckende Natur, vier Landessprachen und hohe Lebensqualität.</p>
+    </div>
+
+    <p class="intro">
+        Die Schweiz grenzt an Deutschland, Frankreich, Italien, Österreich und Liechtenstein.
+        Die Hauptstadt ist Bern. Die größten Städte sind Zürich, Genf und Basel.
+        Die Schweiz ist kein Mitglied der Europäischen Union.
+    </p>
+
+    <div class="stats">
+        <div class="stat"><strong>26</strong>Kantone</div>
+        <div class="stat"><strong>4</strong>Landessprachen</div>
+        <div class="stat"><strong>8,9 Mio.</strong>Einwohner</div>
+        <div class="stat"><strong>41.285 km²</strong>Fläche</div>
+    </div>
+</section>
+
+<section id="geografie" class="reveal">
+    <div class="heading">
+        <span>Landschaft</span>
+        <h2>Die Geografie der Schweiz</h2>
+        <p>Klicke auf eine Region, um mehr darüber zu erfahren.</p>
+    </div>
+
+    <div class="grid">
+        <article class="card" onclick="openDetail('alpen')">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85" alt="Alpen">
+            <div class="card-content">
+                <h3>Die Alpen</h3>
+                <p>Hohe Berge, Gletscher und beeindruckende Landschaften.</p>
+                <span class="read-more">Mehr erfahren →</span>
+            </div>
+        </article>
+
+        <article class="card" onclick="openDetail('mittelland')">
+            <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=85" alt="Mittelland">
+            <div class="card-content">
+                <h3>Das Mittelland</h3>
+                <p>Das wirtschaftliche und bevölkerungsreiche Zentrum.</p>
+                <span class="read-more">Mehr erfahren →</span>
+            </div>
+        </article>
+
+        <article class="card" onclick="openDetail('jura')">
+            <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=85" alt="Jura">
+            <div class="card-content">
+                <h3>Der Jura</h3>
+                <p>Bewaldete Hügel, Täler und Kalksteinberge.</p>
+                <span class="read-more">Mehr erfahren →</span>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section id="natur" class="reveal">
+    <div class="heading">
+        <span>Umwelt</span>
+        <h2>Natur und Klima</h2>
+        <p>Entdecke die Natur der Schweiz und ihre verschiedenen Klimazonen.</p>
+    </div>
+
+    <div class="grid">
+        <article class="card" onclick="openDetail('klima')">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85" alt="Klima">
+            <div class="card-content">
+                <h3>Das Klima</h3>
+                <p>Wie unterscheiden sich Sommer und Winter in der Schweiz?</p>
+                <span class="read-more">Mehr erfahren →</span>
+            </div>
+        </article>
+
+        <article class="card" onclick="openDetail('tiere')">
+            <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=85" alt="Wildtiere">
+            <div class="card-content">
+                <h3>Tierwelt</h3>
+                <p>Welche Tiere leben in den Schweizer Bergen und Wäldern?</p>
+                <span class="read-more">Mehr erfahren →</span>
+            </div>
+        </article>
+
+        <article class="card" onclick="openDetail('gletscher')">
+            <img src="https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=900&q=85" alt="Gletscher">
+            <div class="card-content">
+                <h3>Gletscher und Seen</h3>
+                <p>Die Bedeutung von Wasser für die Schweizer Landschaft.</p>
+                <span class="read-more">Mehr erfahren →</span>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section id="geschichte" class="reveal">
+    <div class="heading">
+        <span>Vergangenheit</span>
+        <h2>Die Geschichte der Schweiz</h2>
+        <p>Wichtige Ereignisse auf dem Weg zum modernen Bundesstaat.</p>
+    </div>
+
+    <div class="timeline">
+        <div class="timeline-item"><strong>1291</strong><p>Der Bundesbrief gilt als wichtiger Teil der Gründungsgeschichte der Eidgenossenschaft.</p></div>
+        <div class="timeline-item"><strong>1499</strong><p>Die Eidgenossenschaft löst sich zunehmend vom Heiligen Römischen Reich.</p></div>
+        <div class="timeline-item"><strong>1848</strong><p>Die Schweiz erhält eine moderne Bundesverfassung.</p></div>
+        <div class="timeline-item"><strong>1971</strong><p>Frauen erhalten auf Bundesebene das Stimm- und Wahlrecht.</p></div>
+    </div>
+
+    <div class="grid" style="margin-top:25px">
+        <article class="card" onclick="openDetail('geschichte-detail')">
+            <div class="card-content">
+                <h3>Die Geschichte ausführlich</h3>
+                <p>Erfahre mehr über die Entstehung der Schweiz, wichtige Ereignisse und ihre Entwicklung.</p>
+                <span class="read-more">Geschichte entdecken →</span>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section id="politik" class="reveal">
+    <div class="heading">
+        <span>Staat und Gesellschaft</span>
+        <h2>Das politische System</h2>
+        <p>Klicke auf ein Thema, um das politische System besser zu verstehen.</p>
+    </div>
+
+    <div class="grid">
+        <article class="card" onclick="openDetail('kantone')">
+            <div class="card-content">
+                <h3>Die 26 Kantone</h3>
+                <p>Wie ist die Schweiz aufgebaut und welche Aufgaben haben Kantone?</p>
+                <span class="read-more">Mehr erfahren →</span>
+            </div>
+        </article>
+
+        <article class="card" onclick="openDetail('demokratie')">
+            <div class="card-content">
+                <h3>Direkte Demokratie</h3>
+                <p>Wie können Bürgerinnen und Bürger politische Entscheidungen beeinflussen?</p>
+                <span class="read-more">Mehr erfahren →</span>
+            </div>
+        </article>
+
+        <article class="card" onclick="openDetail('bundesrat')">
+            <div class="card-content">
+                <h3>Der Bundesrat</h3>
+                <p>Wer regiert die Schweiz und wie funktioniert die Regierung?</p>
+                <span class="read-more">Mehr erfahren →</span>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section id="wirtschaft" class="reveal">
+    <div class="heading">
+        <span>Arbeit und Innovation</span>
+        <h2>Die Schweizer Wirtschaft</h2>
+        <p>Die Schweiz besitzt eine starke und international vernetzte Wirtschaft.</p>
+    </div>
+
+    <div class="grid">
+        <article class="card" onclick="openDetail('banken')">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85" alt="Finanzzentrum">
+            <div class="card-content">
+                <h3>Banken und Finanzen</h3>
+                <p>Die Schweiz als internationaler Finanzstandort.</p>
+                <span class="read-more">Mehr erfahren →</span>
+            </div>
+        </article>
+
+        <article class="card" onclick="openDetail('industrie')">
+            <div class="card-content">
+                <h3>Industrie und Technologie</h3>
+                <p>Pharma, Maschinenbau, Forschung und Innovation.</p>
+                <span class="read-more">Mehr erfahren →</span>
+            </div>
+        </article>
+
+        <article class="card" onclick="openDetail('uhren')">
+            <div class="card-content">
+                <h3>Die Uhrenindustrie</h3>
+                <p>Warum Schweizer Uhren weltweit bekannt sind.</p>
+                <span class="read-more">Mehr erfahren →</span>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section id="kultur" class="reveal">
+    <div class="heading">
+        <span>Menschen und Traditionen</span>
+        <h2>Die Schweizer Kultur</h2>
+        <p>Die Schweiz besitzt eine vielfältige Kultur mit unterschiedlichen regionalen Traditionen.</p>
+    </div>
+
+    <div class="grid">
+        <article class="card" onclick="openDetail('sprachen')">
+            <div class="card-content">
+                <h3>Die vier Sprachen</h3>
+                <p>Deutsch, Französisch, Italienisch und Rätoromanisch.</p>
+                <span class="read-more">Mehr erfahren →</span>
+            </div>
+        </article>
+
+        <article class="card" onclick="openDetail('musik')">
+            <div class="card-content">
+                <h3>Musik und Traditionen</h3>
+                <p>Alphorn, Jodeln, Volksmusik und moderne Festivals.</p>
+                <span class="read-more">Mehr erfahren →</span>
+            </div>
+        </article>
+
+        <article class="card" onclick="openDetail('feste')">
+            <div class="card-content">
+                <h3>Feste und Feiertage</h3>
+                <p>Der Nationalfeiertag und weitere Schweizer Bräuche.</p>
+                <span class="read-more">Mehr erfahren →</span>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section id="essen" class="reveal">
+    <div class="heading">
+        <span>Kulinarik</span>
+        <h2>Essen und Spezialitäten</h2>
+        <p>Entdecke bekannte Gerichte und Lebensmittel aus der Schweiz.</p>
+    </div>
+
+    <div class="grid">
+        <article class="card" onclick="openDetail('fondue')">
+            <img src="https://images.unsplash.com/photo-1634487359989-3e90c9432133?auto=format&fit=crop&w=900&q=85" alt="Fondue">
+            <div class="card-content">
+                <h3>Käsefondue</h3>
+                <p>Ein traditionelles Gericht mit geschmolzenem Käse.</p>
+                <span class="read-more">Mehr erfahren →</span>
+            </div>
+        </article>
+
+        <article class="card" onclick="openDetail('roesti')">
+            <div class="card-content">
+                <h3>Rösti</h3>
+                <p>Ein beliebtes Kartoffelgericht aus der Schweiz.</p>
+                <span class="read-more">Mehr erfahren →</span>
+            </div>
+        </article>
+
+        <article class="card" onclick="openDetail('schokolade')">
+            <img src="https://images.unsplash.com/photo-1548907040-4d42bfc8e3f3?auto=format&fit=crop&w=900&q=85" alt="Schokolade">
+            <div class="card-content">
+                <h3>Schokolade</h3>
+                <p>Die Geschichte der berühmten Schweizer Schokolade.</p>
+                <span class="read-more">Mehr erfahren →</span>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section id="tourismus" class="reveal">
+    <div class="heading">
+        <span>Reisen und Entdecken</span>
+        <h2>Sehenswürdigkeiten</h2>
+        <p>Entdecke die bekanntesten Orte der Schweiz.</p>
+    </div>
+
+    <div class="grid">
+        <article class="card" onclick="openDetail('matterhorn')">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85" alt="Matterhorn">
+            <div class="card-content">
+                <h3>Das Matterhorn</h3>
+                <p>Einer der berühmtesten Berge der Welt.</p>
+                <span class="read-more">Mehr erfahren →</span>
+            </div>
+        </article>
+
+        <article class="card" onclick="openDetail('luzern')">
+            <div class="card-content">
+                <h3>Luzern</h3>
+                <p>Eine historische Stadt am Vierwaldstättersee.</p>
+                <span class="read-more">Mehr erfahren →</span>
+            </div>
+        </article>
+
+        <article class="card" onclick="openDetail('genf')">
+            <div class="card-content">
+                <h3>Genf</h3>
+                <p>Eine internationale Stadt am Genfersee.</p>
+                <span class="read-more">Mehr erfahren →</span>
+            </div>
+        </article>
+
+        <article class="card" onclick="openDetail('bern')">
+            <div class="card-content">
+                <h3>Bern</h3>
+                <p>Die Hauptstadt mit einer historischen Altstadt.</p>
+                <span class="read-more">Mehr erfahren →</span>
+            </div>
+        </article>
+
+        <article class="card" onclick="openDetail('genfersee')">
+            <div class="card-content">
+                <h3>Der Genfersee</h3>
+                <p>Ein großer See zwischen der Schweiz und Frankreich.</p>
+                <span class="read-more">Mehr erfahren →</span>
+            </div>
+        </article>
+
+        <article class="card" onclick="openDetail('nationalpark')">
+            <div class="card-content">
+                <h3>Nationalpark</h3>
+                <p>Ein geschütztes Naturgebiet im Engadin.</p>
+                <span class="read-more">Mehr erfahren →</span>
+            </div>
+        </article>
+    </div>
+</section>
+
+<section id="quiz" class="reveal">
+    <div class="quiz">
+        <div class="heading">
+            <span>Teste dein Wissen</span>
+            <h2>Wie gut kennst du die Schweiz?</h2>
+        </div>
+
+        <form id="quizForm">
+            <div class="question">
+                <p>1. Wie viele Kantone hat die Schweiz?</p>
+                <label><input type="radio" name="q1" value="0"> 16</label>
+                <label><input type="radio" name="q1" value="1"> 26</label>
+                <label><input type="radio" name="q1" value="0"> 30</label>
+            </div>
+
+            <div class="question">
+                <p>2. Welche vier Sprachen sind Landessprachen?</p>
+                <label><input type="radio" name="q2" value="1"> Deutsch, Französisch, Italienisch und Rätoromanisch</label>
+                <label><input type="radio" name="q2" value="0"> Deutsch, Englisch, Italienisch und Spanisch</label>
+            </div>
+
+            <div class="question">
+                <p>3. Wie heißt die Hauptstadt?</p>
+                <label><input type="radio" name="q3" value="0"> Zürich</label>
+                <label><input type="radio" name="q3" value="1"> Bern</label>
+                <label><input type="radio" name="q3" value="0"> Genf</label>
+            </div>
+
+            <div class="question">
+                <p>4. Welche Währung wird verwendet?</p>
+                <label><input type="radio" name="q4" value="1"> Schweizer Franken</label>
+                <label><input type="radio" name="q4" value="0"> Euro</label>
+            </div>
+
+            <div class="question">
+                <p>5. Wann ist der Nationalfeiertag?</p>
+                <label><input type="radio" name="q5" value="0"> 3. Oktober</label>
+                <label><input type="radio" name="q5" value="1"> 1. August</label>
+            </div>
+
+            <button type="submit">Antworten überprüfen</button>
+            <div id="result"></div>
+        </form>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <h2>Die Schweiz – Alpine Eleganz</h2>
+    <p>Ein Land voller Natur, Geschichte, Kultur und beeindruckender Landschaften.</p>
+    <p>Danke fürs Entdecken und Lesen.</p>
+    <a href="#top" class="backtop">Zurück nach oben ↑</a>
+</footer>
+
+<!-- EIN FENSTER FÜR ALLE DETAILSEITEN -->
+
+<div class="modal" id="detailModal" onclick="closeOutside(event)">
+    <div class="modal-content">
+        <button class="close" onclick="closeDetail()" aria-label="Schließen">×</button>
+        <div id="detailContent"></div>
+    </div>
+</div>
+
+<script>
+
+// AUSFÜHRLICHE INFORMATIONEN FÜR DIE KARTEN
+
+const details = {
+
+alpen: {
+title:"Die Schweizer Alpen",
+label:"Geografie und Natur",
+image:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85",
+content:`
+<h3>Eine beeindruckende Gebirgslandschaft</h3>
+<p>Die Alpen sind die bekannteste Landschaft der Schweiz. Sie bedecken ungefähr 60 Prozent der Landesfläche und prägen das Bild des Landes. Viele der bekanntesten Berge Europas befinden sich in dieser Region.</p>
+
+<h3>Die höchsten Berge</h3>
+<p>Die Dufourspitze im Monte-Rosa-Massiv ist mit 4.634 Metern der höchste Berg der Schweiz. Das Matterhorn ist mit seiner markanten Form besonders berühmt. Weitere bekannte Gipfel sind das Weisshorn, das Jungfrau-Massiv und der Piz Bernina.</p>
+
+<h3>Gletscher und Täler</h3>
+<p>In den Alpen gibt es zahlreiche Gletscher. Sie bestehen aus Schnee und Eis, das sich über viele Jahre verdichtet hat. Der Aletschgletscher ist der größte Gletscher der Alpen. Gletscher sind wichtige natürliche Wasserspeicher.</p>
+
+<h3>Menschen und Leben in den Alpen</h3>
+<p>Viele Menschen leben in Bergdörfern und Tälern. Die Landwirtschaft ist dort oft durch steile Hänge und kurze Vegetationszeiten geprägt. Die Viehwirtschaft und die Herstellung von Käse haben eine lange Tradition.</p>
+
+<h3>Tourismus und Sport</h3>
+<p>Die Alpen sind ein wichtiges Reiseziel. Im Winter kommen Besucher zum Skifahren und Snowboarden. Im Sommer sind Wandern, Klettern, Mountainbiken und Bergsteigen beliebt. Bergbahnen und Seilbahnen ermöglichen den Zugang zu vielen Aussichtspunkten.</p>
+
+<h3>Warum sind die Alpen wichtig?</h3>
+<p>Die Alpen beeinflussen das Klima, speichern Wasser und bieten Lebensraum für zahlreiche Pflanzen und Tiere. Gleichzeitig sind sie ein wichtiger Teil der Schweizer Wirtschaft und Kultur.</p>
+`
+},
+
+mittelland: {
+title:"Das Schweizer Mittelland",
+label:"Geografie",
+image:"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1200&q=85",
+content:`
+<h3>Die zentrale Region des Landes</h3>
+<p>Das Mittelland liegt zwischen den Alpen im Süden und dem Jura im Nordwesten. Es erstreckt sich ungefähr vom Genfersee bis zum Bodensee.</p>
+<h3>Städte und Bevölkerung</h3>
+<p>Ein großer Teil der Schweizer Bevölkerung lebt im Mittelland. Hier liegen wichtige Städte wie Zürich, Bern, Lausanne und Winterthur. Auch viele Industriegebiete und Arbeitsplätze befinden sich in dieser Region.</p>
+<h3>Landwirtschaft</h3>
+<p>Die Landschaft besteht aus Hügeln, Wiesen, Wäldern, Flüssen und Seen. Die vergleichsweise fruchtbaren Böden ermöglichen Landwirtschaft. Besonders Milchproduktion, Getreideanbau und Viehzucht sind wichtig.</p>
+<h3>Verkehr und Wirtschaft</h3>
+<p>Das Mittelland ist das wichtigste Verkehrsgebiet der Schweiz. Autobahnen und Eisenbahnstrecken verbinden die großen Städte miteinander und ermöglichen den Transport von Menschen und Waren.</p>
+`
+},
+
+jura: {
+title:"Der Schweizer Jura",
+label:"Geografie und Landschaft",
+image:"https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1200&q=85",
+content:`
+<h3>Eine besondere Gebirgsregion</h3>
+<p>Der Jura liegt im Nordwesten der Schweiz und bildet einen Teil eines Gebirgszuges, der sich auch durch Frankreich erstreckt. Die Landschaft besteht aus lang gezogenen Hügelketten, Wäldern und Tälern.</p>
+<h3>Geologie</h3>
+<p>Viele Berge des Jura bestehen aus Kalkstein. Über lange Zeiträume haben Wasser und Wetter die Gesteine verändert. Dadurch entstanden Höhlen, Schluchten und besondere Felsformationen.</p>
+<h3>Natur und Freizeit</h3>
+<p>Die Region ist bekannt für Wanderwege, Wälder und ruhige Landschaften. Im Winter sind in manchen Gebieten Langlauf und andere Wintersportarten möglich.</p>
+<h3>Tradition und Wirtschaft</h3>
+<p>Im Schweizer Jura spielen Landwirtschaft und die Uhrenindustrie eine wichtige Rolle. Besonders der Kanton Neuenburg und die Region um La Chaux-de-Fonds besitzen eine lange Uhrmachertradition.</p>
+`
+},
+
+klima: {
+title:"Das Klima der Schweiz",
+label:"Natur und Umwelt",
+content:`
+<h3>Unterschiede zwischen den Regionen</h3>
+<p>Das Klima der Schweiz ist nicht überall gleich. Die Höhenlage hat einen großen Einfluss auf Temperaturen und Niederschläge. In den Alpen ist es meist kälter als im Mittelland.</p>
+<h3>Der Sommer</h3>
+<p>Im Sommer können die Temperaturen in den Städten und Tälern deutlich über 25 Grad steigen. In den Bergen bleibt es häufig kühler. Gewitter können besonders in den Alpen auftreten.</p>
+<h3>Der Winter</h3>
+<p>In höheren Lagen fällt häufig Schnee. Viele Wintersportorte sind dann beliebte Reiseziele. In tieferen Regionen kann es dagegen auch längere Zeit mild bleiben.</p>
+<h3>Der Einfluss der Alpen</h3>
+<p>Die Alpen beeinflussen die Verteilung von Niederschlägen und Temperaturen. Der Föhn ist ein warmer, trockener Fallwind, der besonders in bestimmten Alpentälern auftreten kann.</p>
+`
+},
+
+tiere: {
+title:"Die Tierwelt der Schweiz",
+label:"Natur",
+content:`
+<h3>Tiere in den Bergen</h3>
+<p>Die Schweizer Alpen bieten Lebensraum für viele Tierarten. Dazu gehören Steinböcke, Gämsen, Murmeltiere und verschiedene Greifvögel.</p>
+<h3>Der Steinbock</h3>
+<p>Der Alpensteinbock ist hervorragend an das Leben in steilen Felslandschaften angepasst. Seine kräftigen Beine und speziellen Hufe helfen ihm, sich auf schwierigem Gelände zu bewegen.</p>
+<h3>Das Murmeltier</h3>
+<p>Murmeltieren begegnet man häufig auf alpinen Wiesen. Sie leben in unterirdischen Bauten und halten während der kalten Jahreszeit einen langen Winterschlaf.</p>
+<h3>Schutz der Tierwelt</h3>
+<p>Nationalparks und andere Schutzgebiete helfen dabei, Lebensräume zu erhalten. Trotzdem können Verkehr, Tourismus und Veränderungen des Klimas Tiere und Pflanzen beeinflussen.</p>
+`
+},
+
+gletscher: {
+title:"Gletscher und Seen",
+label:"Wasserlandschaften",
+content:`
+<h3>Wasser als wichtiger Bestandteil der Schweiz</h3>
+<p>Die Schweiz wird oft als Wasserschloss Europas bezeichnet. In den Alpen entspringen wichtige Flüsse, und zahlreiche Seen prägen die Landschaft.</p>
+<h3>Die Gletscher</h3>
+<p>Gletscher bestehen aus Schnee und Eis, das sich über viele Jahre verdichtet. Sie speichern Süßwasser und geben während der warmen Jahreszeit Schmelzwasser ab.</p>
+<h3>Bekannte Seen</h3>
+<p>Zu den bekanntesten Seen gehören der Genfersee, der Vierwaldstättersee, der Zürichsee und der Bodensee. Sie sind wichtig für Freizeit, Verkehr und Tourismus.</p>
+<h3>Klimawandel</h3>
+<p>Viele Schweizer Gletscher verlieren durch steigende Temperaturen an Eis. Das verändert die Landschaft und beeinflusst langfristig die Wasserversorgung und Naturgefahren in den Bergen.</p>
+`
+},
+
+"geschichte-detail": {
+title:"Die Geschichte der Schweiz",
+label:"Geschichte",
+content:`
+<h3>Die Anfänge</h3>
+<p>Im Mittelalter schlossen sich verschiedene Gemeinden und Orte zu Bündnissen zusammen. Der Bundesbrief von 1291 gilt als wichtiges Symbol dieser frühen Eidgenossenschaft.</p>
+<h3>Die Entwicklung der Eidgenossenschaft</h3>
+<p>Im Laufe der Jahrhunderte schlossen sich weitere Orte an. Die Eidgenossenschaft entwickelte eigene politische Strukturen und wurde zunehmend unabhängiger.</p>
+<h3>Das Jahr 1848</h3>
+<p>Ein entscheidender Wendepunkt war das Jahr 1848. Die Schweiz erhielt eine moderne Bundesverfassung und wurde zu einem Bundesstaat. Die politischen Institutionen wurden neu organisiert.</p>
+<h3>Die moderne Schweiz</h3>
+<p>Im 20. Jahrhundert entwickelte sich die Schweiz zu einem wirtschaftlich starken und international vernetzten Land. Ihre Neutralität und ihre Rolle in der internationalen Zusammenarbeit prägen das Land bis heute.</p>
+`
+},
+
+kantone: {
+title:"Die 26 Kantone der Schweiz",
+label:"Politik",
+content:`
+<h3>Was ist ein Kanton?</h3>
+<p>Die Schweiz besteht aus 26 Kantonen. Sie sind vergleichbar mit Bundesländern in Deutschland. Jeder Kanton hat eine eigene Verfassung, eine Regierung und ein Parlament.</p>
+<h3>Eigene Zuständigkeiten</h3>
+<p>Die Kantone entscheiden in vielen Bereichen selbst. Dazu gehören unter anderem Teile des Bildungswesens, die Polizei und bestimmte Bereiche des Gesundheitswesens.</p>
+<h3>Die Gemeinden</h3>
+<p>Unterhalb der Kantone gibt es Gemeinden. Sie übernehmen Aufgaben direkt vor Ort, beispielsweise bei der Verwaltung und bei lokalen Dienstleistungen.</p>
+<h3>Warum gibt es Kantone?</h3>
+<p>Die föderale Struktur ermöglicht es den verschiedenen Regionen, ihre Besonderheiten zu bewahren und gleichzeitig gemeinsam einen Staat zu bilden.</p>
+`
+},
+
+demokratie: {
+title:"Die direkte Demokratie",
+label:"Politik",
+content:`
+<h3>Mitbestimmung der Bevölkerung</h3>
+<p>Die direkte Demokratie ist ein wichtiges Merkmal des politischen Systems der Schweiz. Bürgerinnen und Bürger können nicht nur Vertreter wählen, sondern auch über konkrete Sachfragen abstimmen.</p>
+<h3>Volksinitiative</h3>
+<p>Mit einer Volksinitiative kann die Bevölkerung eine Änderung der Bundesverfassung vorschlagen. Dafür müssen innerhalb einer bestimmten Frist genügend gültige Unterschriften gesammelt werden.</p>
+<h3>Referendum</h3>
+<p>Mit einem Referendum kann eine Abstimmung über bestimmte Beschlüsse des Parlaments verlangt werden. So kann die Bevölkerung bei wichtigen Entscheidungen mitbestimmen.</p>
+<h3>Abstimmungen</h3>
+<p>Auf Bundesebene finden regelmäßig Abstimmungen statt. Auch auf kantonaler und kommunaler Ebene gibt es zahlreiche Möglichkeiten zur politischen Mitwirkung.</p>
+`
+},
+
+bundesrat: {
+title:"Der Schweizer Bundesrat",
+label:"Politik",
+content:`
+<h3>Die Regierung</h3>
+<p>Der Bundesrat ist die Regierung der Schweiz. Er besteht aus sieben Mitgliedern, die gemeinsam die wichtigsten Aufgaben der Landesregierung übernehmen.</p>
+<h3>Die Aufgaben</h3>
+<p>Die Mitglieder leiten jeweils ein Departement. Sie beschäftigen sich zum Beispiel mit Außenpolitik, Finanzen, Verteidigung, Verkehr oder Gesundheit.</p>
+<h3>Das Kollegialitätsprinzip</h3>
+<p>Der Bundesrat trifft wichtige Entscheidungen gemeinsam. Nach außen vertreten die Mitglieder grundsätzlich die gemeinsam beschlossenen Positionen.</p>
+<h3>Das Bundespräsidium</h3>
+<p>Jedes Jahr übernimmt ein Mitglied des Bundesrates das Amt des Bundespräsidenten oder der Bundespräsidentin. Diese Person hat vor allem repräsentative Aufgaben und leitet die Sitzungen des Bundesrates.</p>
+`
+},
+
+banken: {
+title:"Banken und Finanzen",
+label:"Wirtschaft",
+content:`
+<h3>Ein internationaler Finanzplatz</h3>
+<p>Die Schweiz ist weltweit als wichtiger Standort für Banken und Finanzdienstleistungen bekannt. Besonders Zürich und Genf spielen dabei eine bedeutende Rolle.</p>
+<h3>Welche Aufgaben haben Banken?</h3>
+<p>Banken verwalten Konten, ermöglichen Überweisungen, vergeben Kredite und bieten verschiedene Finanzdienstleistungen an. Sie arbeiten mit Privatpersonen und Unternehmen zusammen.</p>
+<h3>Bedeutung für die Wirtschaft</h3>
+<p>Der Finanzsektor schafft Arbeitsplätze und trägt zur wirtschaftlichen Bedeutung des Landes bei. Gleichzeitig unterliegt er nationalen und internationalen Regeln.</p>
+`
+},
+
+industrie: {
+title:"Industrie und Technologie",
+label:"Wirtschaft",
+content:`
+<h3>Forschung und Innovation</h3>
+<p>Die Schweiz investiert viel in Bildung, Forschung und Entwicklung. Hochschulen und Unternehmen arbeiten häufig zusammen, um neue Technologien zu entwickeln.</p>
+<h3>Pharma und Chemie</h3>
+<p>Die pharmazeutische und chemische Industrie gehört zu den wichtigen Wirtschaftszweigen. Schweizer Unternehmen entwickeln und produzieren unter anderem Medikamente und medizinische Produkte.</p>
+<h3>Maschinenbau</h3>
+<p>Auch Maschinen, Präzisionsinstrumente und technische Anlagen werden in der Schweiz hergestellt. Qualität und spezialisierte Technologien spielen dabei eine wichtige Rolle.</p>
+`
+},
+
+uhren: {
+title:"Die Schweizer Uhrenindustrie",
+label:"Wirtschaft und Tradition",
+content:`
+<h3>Eine lange Tradition</h3>
+<p>Die Schweizer Uhrenindustrie entwickelte sich über mehrere Jahrhunderte. Besonders Regionen wie Genf, Neuenburg und das Juragebiet wurden für ihre Uhrmacher bekannt.</p>
+<h3>Präzision und Handwerk</h3>
+<p>Schweizer Uhren sind für ihre Verarbeitung und technische Präzision bekannt. Viele Hersteller verbinden traditionelle Handarbeit mit modernen Produktionsmethoden.</p>
+<h3>Internationale Bedeutung</h3>
+<p>Uhren gehören zu den bekannten Exportprodukten der Schweiz. Die Branche ist ein wichtiger Teil des internationalen Images des Landes.</p>
+`
+},
+
+sprachen: {
+title:"Die vier Landessprachen",
+label:"Kultur",
+content:`
+<h3>Deutsch</h3>
+<p>Deutsch ist die meistgesprochene Sprache der Schweiz. Im Alltag sprechen viele Menschen Schweizerdeutsch, während in offiziellen Texten häufig Standarddeutsch verwendet wird.</p>
+<h3>Französisch</h3>
+<p>Französisch wird vor allem im Westen der Schweiz gesprochen. Diese Region wird auch Romandie genannt. Städte wie Genf und Lausanne liegen dort.</p>
+<h3>Italienisch</h3>
+<p>Italienisch ist besonders im Kanton Tessin und in Teilen Graubündens verbreitet. Die Region ist kulturell stark von Italien beeinflusst.</p>
+<h3>Rätoromanisch</h3>
+<p>Rätoromanisch wird von einem kleineren Teil der Bevölkerung gesprochen, vor allem im Kanton Graubünden. Es besitzt mehrere regionale Sprachformen.</p>
+`
+},
+
+musik: {
+title:"Musik und Traditionen",
+label:"Kultur",
+content:`
+<h3>Traditionelle Musik</h3>
+<p>Die Schweizer Volksmusik ist vielfältig. Bekannte Instrumente sind das Alphorn, das Schwyzerörgeli und verschiedene Saiteninstrumente.</p>
+<h3>Jodeln</h3>
+<p>Beim Jodeln wechseln die Stimmen zwischen verschiedenen Tonlagen. Diese Gesangsform ist besonders mit der alpinen Kultur verbunden.</p>
+<h3>Moderne Musik</h3>
+<p>Neben der traditionellen Musik gibt es eine moderne Musikszene mit Pop, Rock, elektronischer Musik und zahlreichen Festivals.</p>
+`
+},
+
+feste: {
+title:"Feste und Feiertage",
+label:"Kultur",
+content:`
+<h3>Der 1. August</h3>
+<p>Am Schweizer Nationalfeiertag wird an die Gründungsgeschichte der Eidgenossenschaft erinnert. In vielen Orten gibt es Veranstaltungen, Reden und Feuerwerke.</p>
+<h3>Die Basler Fasnacht</h3>
+<p>Die Basler Fasnacht ist eine bekannte Veranstaltung mit Musikgruppen, Laternen und traditionellen Kostümen. Sie gehört zum kulturellen Leben der Stadt Basel.</p>
+<h3>Alpabzüge</h3>
+<p>Im Herbst werden in vielen Bergregionen die Kühe von den Alpen zurück ins Tal gebracht. Die Tiere sind häufig festlich geschmückt. Dieses Ereignis wird als Alpabzug bezeichnet.</p>
+`
+},
+
+fondue: {
+title:"Das Schweizer Käsefondue",
+label:"Essen und Tradition",
+image:"https://images.unsplash.com/photo-1634487359989-3e90c9432133?auto=format&fit=crop&w=1200&q=85",
+content:`
+<h3>Ein traditionelles Gericht</h3>
+<p>Käsefondue ist eines der bekanntesten Schweizer Gerichte. Dabei wird eine Mischung aus geschmolzenem Käse in einem speziellen Topf serviert.</p>
+<h3>Die Zubereitung</h3>
+<p>Für ein klassisches Fondue werden häufig Käsesorten wie Gruyère und Vacherin verwendet. Dazu kommen je nach Rezept Weißwein, Knoblauch und Gewürze.</p>
+<h3>Wie wird es gegessen?</h3>
+<p>Traditionell werden kleine Brotstücke auf lange Gabeln gesteckt und in den geschmolzenen Käse getaucht.</p>
+<h3>Gemeinschaft</h3>
+<p>Fondue wird oft gemeinsam am Tisch gegessen. Das macht es zu einem beliebten Gericht bei Familienessen und Treffen mit Freunden.</p>
+`
+},
+
+roesti: {
+title:"Die Schweizer Rösti",
+label:"Essen",
+content:`
+<h3>Ein Gericht aus Kartoffeln</h3>
+<p>Rösti besteht hauptsächlich aus geriebenen Kartoffeln, die in einer Pfanne gebraten werden. Außen wird sie knusprig, innen bleibt sie weich.</p>
+<h3>Regionale Bedeutung</h3>
+<p>Rösti ist besonders mit der deutschsprachigen Schweiz verbunden. Der Ausdruck Röstigraben wird manchmal scherzhaft verwendet, um kulturelle Unterschiede zwischen der Deutschschweiz und der Romandie zu beschreiben.</p>
+<h3>Verschiedene Varianten</h3>
+<p>Rösti kann als Beilage oder Hauptgericht serviert werden. Je nach Region und Rezept kommen weitere Zutaten hinzu.</p>
+`
+},
+
+schokolade: {
+title:"Die Schweizer Schokolade",
+label:"Essen und Wirtschaft",
+image:"https://images.unsplash.com/photo-1548907040-4d42bfc8e3f3?auto=format&fit=crop&w=1200&q=85",
+content:`
+<h3>Weltweit bekannt</h3>
+<p>Schweizer Schokolade besitzt einen internationalen Ruf. Die Entwicklung der Schokoladenherstellung spielte im 19. Jahrhundert eine wichtige Rolle.</p>
+<h3>Innovationen</h3>
+<p>Schweizer Hersteller trugen zur Entwicklung neuer Herstellungsverfahren bei. Dazu gehörten Verbesserungen bei der Verarbeitung von Kakao und Milch.</p>
+<h3>Milchschokolade</h3>
+<p>Die Milchschokolade wurde im 19. Jahrhundert durch Schweizer Schokoladenhersteller bekannt gemacht. Sie wurde zu einem wichtigen Teil der Schweizer Schokoladentradition.</p>
+<h3>Heute</h3>
+<p>Schokolade wird in der Schweiz sowohl für den heimischen Markt als auch für den Export hergestellt. Es gibt viele unterschiedliche Sorten und Geschmacksrichtungen.</p>
+`
+},
+
+matterhorn: {
+title:"Das Matterhorn",
+label:"Sehenswürdigkeit",
+image:"https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=85",
+content:`
+<h3>Ein weltbekannter Berg</h3>
+<p>Das Matterhorn ist einer der bekanntesten Berge der Alpen. Seine markante pyramidenartige Form macht ihn zu einem Wahrzeichen der Schweiz.</p>
+<h3>Lage</h3>
+<p>Der Berg liegt an der Grenze zwischen der Schweiz und Italien. Auf der Schweizer Seite befindet sich der bekannte Ferienort Zermatt im Kanton Wallis.</p>
+<h3>Höhe</h3>
+<p>Das Matterhorn ist 4.478 Meter hoch. Es ist nicht der höchste Berg der Schweiz, gehört aber zu den bekanntesten.</p>
+<h3>Tourismus</h3>
+<p>Viele Besucher kommen nach Zermatt, um den Berg zu sehen. Die Region bietet Wanderwege, Bergbahnen und Wintersportmöglichkeiten.</p>
+`
+},
+
+luzern: {
+title:"Die Stadt Luzern",
+label:"Sehenswürdigkeit",
+content:`
+<h3>Eine Stadt am Vierwaldstättersee</h3>
+<p>Luzern liegt in der Zentralschweiz und gehört zu den bekanntesten Reisezielen des Landes. Die Stadt verbindet eine historische Altstadt mit einer beeindruckenden Berglandschaft.</p>
+<h3>Die Kapellbrücke</h3>
+<p>Die Kapellbrücke ist eine historische Holzbrücke und eines der bekanntesten Wahrzeichen Luzerns. Sie führt über die Reuss und besitzt einen markanten Wasserturm.</p>
+<h3>Der Vierwaldstättersee</h3>
+<p>Der See bietet Möglichkeiten für Schifffahrten und Ausflüge. Rundherum befinden sich Berge wie der Pilatus und die Rigi.</p>
+<h3>Tourismus</h3>
+<p>Luzern ist ein Ausgangspunkt für Ausflüge in die Zentralschweiz und zieht Besucher aus vielen Ländern an.</p>
+`
+},
+
+genf: {
+title:"Die Stadt Genf",
+label:"Sehenswürdigkeit",
+content:`
+<h3>Eine internationale Stadt</h3>
+<p>Genf liegt im Südwesten der Schweiz direkt am Genfersee. Die Stadt ist ein bedeutendes Zentrum für internationale Zusammenarbeit und Diplomatie.</p>
+<h3>Internationale Organisationen</h3>
+<p>In Genf befinden sich unter anderem der europäische Sitz der Vereinten Nationen und zahlreiche internationale Organisationen.</p>
+<h3>Der Jet d’Eau</h3>
+<p>Der Jet d’Eau ist ein berühmter Wasserstrahl im Genfersee. Er gehört zu den bekanntesten Wahrzeichen der Stadt.</p>
+<h3>Kultur und Alltag</h3>
+<p>Genf ist französischsprachig und besitzt viele Museen, Parks, historische Gebäude und kulturelle Einrichtungen.</p>
+`
+},
+
+bern: {
+title:"Die Stadt Bern",
+label:"Hauptstadt der Schweiz",
+content:`
+<h3>Die Hauptstadt</h3>
+<p>Bern ist die Bundesstadt der Schweiz. Hier befinden sich wichtige politische Einrichtungen, darunter das Bundeshaus.</p>
+<h3>Die Altstadt</h3>
+<p>Die Berner Altstadt gehört zum UNESCO-Welterbe. Sie ist bekannt für ihre mittelalterlichen Straßen, historischen Gebäude und langen Laubengänge.</p>
+<h3>Der Zytglogge</h3>
+<p>Der Zytglogge ist ein historischer Uhrturm und eines der bekanntesten Wahrzeichen der Stadt. Seine astronomische Uhr zieht viele Besucher an.</p>
+<h3>Die Aare</h3>
+<p>Die Aare fließt durch Bern und prägt das Stadtbild. Im Sommer ist der Fluss ein beliebter Ort für Freizeitaktivitäten.</p>
+`
+},
+
+genfersee: {
+title:"Der Genfersee",
+label:"Natur und Tourismus",
+content:`
+<h3>Ein großer See in Westeuropa</h3>
+<p>Der Genfersee liegt zwischen der Schweiz und Frankreich. Er ist einer der größten Seen Westeuropas.</p>
+<h3>Städte am See</h3>
+<p>Am Ufer liegen unter anderem Genf, Lausanne und Montreux. Die Region ist für ihre Landschaft und ihre kulturellen Veranstaltungen bekannt.</p>
+<h3>Weinbau</h3>
+<p>Am Nordufer des Sees befinden sich bekannte Weinbaugebiete. Die Weinbergterrassen von Lavaux gehören zum UNESCO-Welterbe.</p>
+<h3>Freizeit</h3>
+<p>Der See wird für Schifffahrten, Wassersport und Erholung genutzt. Seine Umgebung ist auch bei Wanderern und Radfahrern beliebt.</p>
+`
+},
+
+nationalpark: {
+title:"Der Schweizerische Nationalpark",
+label:"Natur und Umweltschutz",
+content:`
+<h3>Ein geschütztes Gebiet</h3>
+<p>Der Schweizerische Nationalpark liegt im Kanton Graubünden im Engadin. Er wurde 1914 gegründet und ist der einzige Nationalpark der Schweiz.</p>
+<h3>Schutz der Natur</h3>
+<p>Das Gebiet steht unter strengem Naturschutz. Die Natur soll sich möglichst ohne menschliche Eingriffe entwickeln können.</p>
+<h3>Tiere und Pflanzen</h3>
+<p>Im Nationalpark leben unter anderem Steinböcke, Gämsen, Hirsche und Murmeltiere. Auch zahlreiche alpine Pflanzenarten kommen dort vor.</p>
+<h3>Besuch</h3>
+<p>Besucher können den Park auf markierten Wegen erkunden. Es gelten besondere Regeln, damit die Natur geschützt bleibt.</p>
+`
+}
+
+};
+
+// DETAILFENSTER ÖFFNEN
+
+function openDetail(id) {
+    const item = details[id];
+
+    if (!item) return;
+
+    document.getElementById("detailContent").innerHTML = `
+        <div class="modal-label">${item.label || "Informationen"}</div>
+        <h2>${item.title}</h2>
+        ${item.image ? `<img class="modal-image" src="${item.image}" alt="${item.title}">` : ""}
+        ${item.content}
+    `;
+
+    document.getElementById("detailModal").classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+// DETAILFENSTER SCHLIESSEN
+
+function closeDetail() {
+    document.getElementById("detailModal").classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+function closeOutside(event) {
+    if (event.target.id === "detailModal") {
+        closeDetail();
+    }
+}
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeDetail();
+});
+
+// SCROLL-FORTSCHRITT
+
+window.addEventListener("scroll", () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    document.getElementById("progress").style.width =
+        (max > 0 ? window.scrollY / max * 100 : 0) + "%";
+});
+
+// ANIMATIONEN
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+// QUIZ
+
+document.getElementById("quizForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let score = 0;
+    let answered = 0;
+
+    for (let i = 1; i <= 5; i++) {
+        const answer = document.querySelector('input[name="q' + i + '"]:checked');
+
+        if (answer) {
+            answered++;
+            score += Number(answer.value);
+        }
+    }
+
+    const result = document.getElementById("result");
+
+    if (answered < 5) {
+        result.textContent = "Bitte beantworte zuerst alle fünf Fragen.";
+    } else {
+        result.textContent = "Du hast " + score + " von 5 Punkten erreicht! " +
+            (score === 5 ? "Ausgezeichnet! Du kennst die Schweiz sehr gut." :
+            score >= 3 ? "Gut gemacht!" : "Versuche es noch einmal!");
+    }
+});
+
+</script>
+
+</body>
+</html>
